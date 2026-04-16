@@ -1,0 +1,254 @@
+[
+  {
+    "section": "synapse.org Subdomains",
+    "id": "syn",
+    "items": [
+      {
+        "url": "https://accounts.synapse.org",
+        "desc": "Authentication & sign-in"
+      },
+      {
+        "url": "https://adknowledgeportal.synapse.org",
+        "desc": "AD Knowledge Portal (Alzheimer's)"
+      },
+      {
+        "url": "https://arkportal.synapse.org",
+        "desc": "ARK Portal"
+      },
+      {
+        "url": "https://blog.synapse.org",
+        "desc": "Sage Bionetworks blog"
+      },
+      {
+        "url": "https://bsmn.synapse.org",
+        "desc": "Brain Somatic Mosaicism Network"
+      },
+      {
+        "url": "https://cancercomplexity.synapse.org",
+        "desc": "Cancer Complexity Knowledge Portal"
+      },
+      {
+        "url": "https://challenges.synapse.org",
+        "desc": "Sage Challenge Portal"
+      },
+      {
+        "url": "https://dhealth.synapse.org",
+        "desc": "Digital Health Data Portal"
+      },
+      {
+        "url": "https://docs.synapse.org",
+        "desc": "Documentation site"
+      },
+      {
+        "url": "https://eliteportal.synapse.org",
+        "desc": "ELITE Portal (exercise & longevity)"
+      },
+      {
+        "url": "https://genie.synapse.org",
+        "desc": "AACR Project GENIE Data Portal"
+      },
+      {
+        "url": "https://help.synapse.org",
+        "desc": "Help center & docs (Confluence)"
+      },
+      {
+        "url": "https://htan.synapse.org",
+        "desc": "Human Tumor Atlas Network Portal"
+      },
+      {
+        "url": "https://nf.synapse.org",
+        "desc": "NF Data Portal (neurofibromatosis)"
+      },
+      {
+        "url": "https://psychencode.synapse.org",
+        "desc": "PsychENCODE Knowledge Portal"
+      },
+      {
+        "url": "https://python-docs.synapse.org",
+        "desc": "Python client docs (ReadTheDocs)"
+      },
+      {
+        "url": "https://r-docs.synapse.org",
+        "desc": "R client (synapser) docs"
+      },
+      {
+        "url": "https://rest-docs.synapse.org",
+        "desc": "REST API reference"
+      },
+      {
+        "url": "https://stopadportal.synapse.org",
+        "desc": "STOP-AD Compound Submission Portal"
+      },
+      {
+        "url": "https://www.synapse.org",
+        "desc": "Main Synapse platform"
+      }
+    ]
+  },
+  {
+    "section": "sagebionetworks.org Subdomains",
+    "id": "sage",
+    "items": [
+      {
+        "url": "https://accounts.sagebionetworks.org",
+        "desc": "Authentication"
+      },
+      {
+        "url": "https://blog.sagebionetworks.org",
+        "desc": "Sage Bionetworks blog"
+      },
+      {
+        "url": "https://sagebionetworks.org",
+        "desc": "Main Sage Bionetworks website"
+      },
+      {
+        "url": "https://tower.sagebionetworks.org",
+        "desc": "Seqera Cloud (Nextflow Tower)"
+      }
+    ]
+  },
+  {
+    "section": "sagebionetworks.org Pages",
+    "id": "pages",
+    "items": [
+      {
+        "url": "https://sagebionetworks.org/careers",
+        "desc": "Jobs"
+      },
+      {
+        "url": "https://sagebionetworks.org/climate-and-sustainability",
+        "desc": "Climate & sustainability"
+      },
+      {
+        "url": "https://sagebionetworks.org/contact",
+        "desc": "Contact"
+      },
+      {
+        "url": "https://sagebionetworks.org/donate",
+        "desc": "Donate"
+      },
+      {
+        "url": "https://sagebionetworks.org/impact",
+        "desc": "Impact, news, publications"
+      },
+      {
+        "url": "https://sagebionetworks.org/newsletters",
+        "desc": "Newsletter signup"
+      },
+      {
+        "url": "https://sagebionetworks.org/partner",
+        "desc": "Partnership info"
+      },
+      {
+        "url": "https://sagebionetworks.org/people",
+        "desc": "Team directory"
+      },
+      {
+        "url": "https://sagebionetworks.org/platform/synapse",
+        "desc": "Synapse platform overview"
+      },
+      {
+        "url": "https://sagebionetworks.org/story",
+        "desc": "About Sage Bionetworks"
+      },
+      {
+        "url": "https://sagebionetworks.org/support-a-data-challenge",
+        "desc": "Support a data challenge"
+      },
+      {
+        "url": "https://sagebionetworks.org/tools_resources/elements-of-informed-consent",
+        "desc": "Elements of Informed Consent"
+      },
+      {
+        "url": "https://sagebionetworks.org/trust-center",
+        "desc": "Security & compliance"
+      },
+      {
+        "url": "https://sagebionetworks.org/universe",
+        "desc": "Sage Universe -- tools & platforms"
+      }
+    ]
+  },
+  {
+    "section": "sagebionetworks.org Communities",
+    "id": "comm",
+    "items": [
+      {
+        "url": "https://sagebionetworks.org/community/1kd",
+        "desc": "1kD"
+      },
+      {
+        "url": "https://sagebionetworks.org/community/aacr-project-genie",
+        "desc": "AACR Project GENIE"
+      },
+      {
+        "url": "https://sagebionetworks.org/community/ad-knowledge-portal",
+        "desc": "AD Knowledge Portal"
+      },
+      {
+        "url": "https://sagebionetworks.org/community/agora",
+        "desc": "Agora (AD target discovery)"
+      },
+      {
+        "url": "https://sagebionetworks.org/community/ark-data-portal",
+        "desc": "ARK Data Portal"
+      },
+      {
+        "url": "https://sagebionetworks.org/community/bsmn",
+        "desc": "BSMN"
+      },
+      {
+        "url": "https://sagebionetworks.org/community/cancer-complexity",
+        "desc": "Cancer Complexity"
+      },
+      {
+        "url": "https://sagebionetworks.org/community/challenges-portal",
+        "desc": "Challenges Portal"
+      },
+      {
+        "url": "https://sagebionetworks.org/community/cri-iatlas",
+        "desc": "CRI iAtlas (immune landscape)"
+      },
+      {
+        "url": "https://sagebionetworks.org/community/dhealth",
+        "desc": "dHealth"
+      },
+      {
+        "url": "https://sagebionetworks.org/community/dreamchallenges",
+        "desc": "DREAM Challenges"
+      },
+      {
+        "url": "https://sagebionetworks.org/community/elite",
+        "desc": "ELITE"
+      },
+      {
+        "url": "https://sagebionetworks.org/community/gray-brca-pre-cancer-atlas",
+        "desc": "Gray BRCA Pre-Cancer Atlas"
+      },
+      {
+        "url": "https://sagebionetworks.org/community/human-tumor-atlas-network",
+        "desc": "HTAN"
+      },
+      {
+        "url": "https://sagebionetworks.org/community/include",
+        "desc": "INCLUDE (Down syndrome)"
+      },
+      {
+        "url": "https://sagebionetworks.org/community/mc2-center",
+        "desc": "MC2 Center"
+      },
+      {
+        "url": "https://sagebionetworks.org/community/model-ad-explorer",
+        "desc": "Model AD Explorer"
+      },
+      {
+        "url": "https://sagebionetworks.org/community/nf-data-portal",
+        "desc": "NF Data Portal"
+      },
+      {
+        "url": "https://sagebionetworks.org/community/openchallenges-io",
+        "desc": "OpenChallenges.io"
+      }
+    ]
+  }
+]

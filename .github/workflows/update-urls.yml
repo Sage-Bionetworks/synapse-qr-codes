@@ -1,0 +1,40 @@
+name: Update QR Code URLs
+
+on:
+  schedule:
+    - cron: "0 9 1 * *"  # 1st of each month at 9am UTC
+  workflow_dispatch:  # manual trigger
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Scrape for new URLs
+        id: scrape
+        run: |
+          output=$(python scrape_urls.py)
+          echo "$output"
+          echo "$output" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push if changed
+        if: contains(steps.scrape.outputs.*, 'NEW_URLS_FOUND=true')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add urls.json
+          git diff --staged --quiet || {
+            git commit -m "chore: update URLs from monthly scrape $(date +%Y-%m-%d)"
+            git push
+          }

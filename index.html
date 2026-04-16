@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sage Bionetworks & Synapse QR Codes</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: #f0f2f5;
+    color: #1d1d1f;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: #fff;
+    border-bottom: 1px solid #d1d5db;
+    padding: 1.25rem 2rem;
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+  }
+  .header h1 { font-size: 1.1rem; font-weight: 700; white-space: nowrap; }
+  .header .count { font-size: 0.75rem; color: #6b7280; background: #f3f4f6; padding: 2px 10px; border-radius: 99px; }
+  .header nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  .header nav a {
+    font-size: 0.72rem; font-weight: 500; color: #6b7280; text-decoration: none;
+    padding: 3px 10px; border-radius: 99px; border: 1px solid #e5e7eb;
+    transition: all 0.15s;
+  }
+  .header nav a:hover { color: #2563eb; border-color: #2563eb; background: #eff6ff; }
+  .spacer { flex: 1; }
+  .ctrl { display: flex; align-items: center; gap: 6px; }
+  .ctrl label { font-size: 0.75rem; font-weight: 500; color: #6b7280; }
+  .ctrl select, .ctrl input {
+    font: inherit; font-size: 0.8rem; padding: 5px 10px;
+    border: 1px solid #d1d5db; border-radius: 6px; background: #fff; outline: none;
+  }
+  .ctrl select:focus, .ctrl input:focus { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,.15); }
+  .ctrl input { width: 180px; }
+  .dl-btn {
+    font: inherit; font-size: 0.8rem; font-weight: 500; padding: 5px 14px;
+    border: none; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer;
+    transition: background 0.15s;
+  }
+  .dl-btn:hover { background: #1d4ed8; }
+
+  /* ── Content ── */
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 1.5rem 2rem 4rem; }
+
+  .section { margin-bottom: 2rem; }
+  .section-head {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 0.75rem; padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .section-head h2 { font-size: 0.9rem; font-weight: 600; }
+  .section-head .n {
+    font-size: 0.65rem; font-weight: 600; color: #2563eb;
+    background: #dbeafe; padding: 1px 8px; border-radius: 99px;
+  }
+
+  /* ── Card grid ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(540px, 1fr));
+    gap: 10px;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+  .card:hover { border-color: #d1d5db; box-shadow: 0 2px 8px rgba(0,0,0,.07); }
+
+  .card-text { flex: 1; min-width: 0; }
+  .card-text a {
+    font-size: 0.8rem; font-weight: 600; color: #2563eb;
+    text-decoration: none; word-break: break-all; display: block;
+  }
+  .card-text a:hover { text-decoration: underline; }
+  .card-text .desc { font-size: 0.73rem; color: #6b7280; margin-top: 2px; }
+
+  .qr-pair { display: flex; gap: 10px; flex-shrink: 0; }
+
+  .qr-col { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+
+  .qr-bg {
+    padding: 6px; border-radius: 6px; line-height: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qr-bg canvas { display: block; image-rendering: pixelated; }
+
+  .qr-checker {
+    background-color: #eee;
+    background-image:
+      linear-gradient(45deg, #ccc 25%, transparent 25%),
+      linear-gradient(-45deg, #ccc 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #ccc 75%),
+      linear-gradient(-45deg, transparent 75%, #ccc 75%);
+    background-size: 8px 8px;
+    background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+  }
+  .qr-dark { background: #1e1e2e; }
+
+  .qr-col .lbl { font-size: 0.6rem; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 500; }
+  .qr-col .btns { display: flex; gap: 6px; }
+  .qr-col button {
+    font: inherit; font-size: 0.62rem; color: #2563eb; background: none; border: none;
+    cursor: pointer; padding: 0;
+  }
+  .qr-col button:hover { text-decoration: underline; }
+
+  @media (max-width: 700px) {
+    .header { padding: 1rem; }
+    .wrap { padding: 1rem; }
+    .grid { grid-template-columns: 1fr; }
+    .card { flex-direction: column; align-items: flex-start; }
+  }
+  @media print {
+    .header { position: static; }
+    .ctrl, .dl-btn, nav { display: none !important; }
+    .card { break-inside: avoid; border: 1px solid #ccc; box-shadow: none; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Sage Bionetworks & Synapse.org</h1>
+  <span class="count" id="badge"></span>
+  <nav id="toc"></nav>
+  <div class="spacer"></div>
+  <div class="ctrl">
+    <label>Size</label>
+    <select id="sz">
+      <option value="4">S</option>
+      <option value="6" selected>M</option>
+      <option value="8">L</option>
+      <option value="12">XL</option>
+    </select>
+  </div>
+  <div class="ctrl">
+    <label>Filter</label>
+    <input type="text" id="q" placeholder="Search..." />
+  </div>
+  <button class="dl-btn" onclick="downloadAll()">Download All</button>
+</div>
+
+<div class="wrap" id="content"></div>
+
+<script>
+let DATA = [];
+
+// QR helpers
+function makeQR(text, cell) {
+  const q = qrcode(0, 'M');
+  q.addData(text);
+  q.make();
+  return { q, n: q.getModuleCount(), cell };
+}
+
+function paint(qr, fg) {
+  const { q, n, cell } = qr;
+  const pad = 2;
+  const px = (n + pad * 2) * cell;
+  const c = document.createElement('canvas');
+  c.width = px; c.height = px;
+  const x = c.getContext('2d');
+  x.clearRect(0, 0, px, px);
+  x.fillStyle = fg;
+  for (let r = 0; r < n; r++)
+    for (let k = 0; k < n; k++)
+      if (q.isDark(r, k))
+        x.fillRect((k + pad) * cell, (r + pad) * cell, cell, cell);
+  return c;
+}
+
+function buildSVG(qr, fg) {
+  const { q, n } = qr;
+  const pad = 2;
+  const size = n + pad * 2;
+  let rects = '';
+  for (let r = 0; r < n; r++)
+    for (let k = 0; k < n; k++)
+      if (q.isDark(r, k))
+        rects += `<rect x="${k + pad}" y="${r + pad}" width="1" height="1"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges"><g fill="${fg}">${rects}</g></svg>`;
+}
+
+function slug(u) {
+  return u.replace(/https?:\/\//, '').replace(/[^a-z0-9]/gi, '_').replace(/_+/g, '_').replace(/_$/, '');
+}
+
+function dl(canvas, name) {
+  const a = document.createElement('a');
+  a.download = name; a.href = canvas.toDataURL('image/png'); a.click();
+}
+
+function dlSVG(svgStr, name) {
+  const blob = new Blob([svgStr], { type: 'image/svg+xml' });
+  const a = document.createElement('a');
+  a.download = name; a.href = URL.createObjectURL(blob); a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function render() {
+  const cell = +document.getElementById('sz').value;
+  const filt = document.getElementById('q').value.toLowerCase();
+  const out = document.getElementById('content');
+  out.innerHTML = '';
+
+  for (const sec of DATA) {
+    const items = sec.items.filter(i =>
+      i.url.toLowerCase().includes(filt) || i.desc.toLowerCase().includes(filt)
+    );
+    if (!items.length) continue;
+
+    const div = document.createElement('div');
+    div.className = 'section'; div.id = sec.id;
+
+    const hd = document.createElement('div');
+    hd.className = 'section-head';
+    hd.innerHTML = '<h2>' + sec.section + '</h2><span class="n">' + items.length + '</span>';
+    div.appendChild(hd);
+
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+
+    const displayPx = { 4: 120, 6: 150, 8: 180, 12: 240 }[cell] || 150;
+
+    for (const item of items) {
+      const qr = makeQR(item.url, cell);
+      const bk = paint(qr, '#000');
+      const wh = paint(qr, '#fff');
+      const svgBk = buildSVG(qr, '#000');
+      const svgWh = buildSVG(qr, '#fff');
+      const s = slug(item.url);
+
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      const txt = document.createElement('div');
+      txt.className = 'card-text';
+      const link = document.createElement('a');
+      link.href = item.url; link.target = '_blank'; link.rel = 'noopener';
+      link.textContent = item.url;
+      const desc = document.createElement('div');
+      desc.className = 'desc'; desc.textContent = item.desc;
+      txt.appendChild(link);
+      txt.appendChild(desc);
+
+      const pair = document.createElement('div');
+      pair.className = 'qr-pair';
+
+      function buildCol(canvas, svgStr, bgClass, label, baseName) {
+        const col = document.createElement('div');
+        col.className = 'qr-col';
+        const bg = document.createElement('div');
+        bg.className = 'qr-bg ' + bgClass;
+        bg.style.width = displayPx + 'px';
+        bg.style.height = displayPx + 'px';
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        bg.appendChild(canvas);
+        col.appendChild(bg);
+        const lbl = document.createElement('span');
+        lbl.className = 'lbl'; lbl.textContent = label;
+        col.appendChild(lbl);
+        const btns = document.createElement('div');
+        btns.className = 'btns';
+        const pngBtn = document.createElement('button');
+        pngBtn.textContent = 'PNG';
+        pngBtn.addEventListener('click', () => dl(canvas, baseName + '.png'));
+        const svgBtn = document.createElement('button');
+        svgBtn.textContent = 'SVG';
+        svgBtn.addEventListener('click', () => dlSVG(svgStr, baseName + '.svg'));
+        btns.appendChild(pngBtn);
+        btns.appendChild(svgBtn);
+        col.appendChild(btns);
+        return col;
+      }
+
+      pair.appendChild(buildCol(bk, svgBk, 'qr-checker', 'Black', 'qr_' + s + '_black'));
+      pair.appendChild(buildCol(wh, svgWh, 'qr-dark', 'White', 'qr_' + s + '_white'));
+
+      card.appendChild(txt);
+      card.appendChild(pair);
+      grid.appendChild(card);
+    }
+
+    div.appendChild(grid);
+    out.appendChild(div);
+  }
+}
+
+function canvasToBlob(canvas) {
+  return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+}
+
+async function downloadAll() {
+  const btn = document.querySelector('.dl-btn');
+  btn.textContent = 'Zipping...'; btn.disabled = true;
+
+  const cell = +document.getElementById('sz').value;
+  const zip = new JSZip();
+
+  for (const sec of DATA) {
+    const folder = zip.folder(sec.section);
+    for (const item of sec.items) {
+      const qr = makeQR(item.url, cell), s = slug(item.url);
+      folder.file(s + '_black.png', await canvasToBlob(paint(qr, '#000')));
+      folder.file(s + '_white.png', await canvasToBlob(paint(qr, '#fff')));
+      folder.file(s + '_black.svg', buildSVG(qr, '#000'));
+      folder.file(s + '_white.svg', buildSVG(qr, '#fff'));
+    }
+  }
+
+  const blob = await zip.generateAsync({ type: 'blob' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'sage-qr-codes.zip';
+  a.click();
+  URL.revokeObjectURL(a.href);
+
+  btn.textContent = 'Download All'; btn.disabled = false;
+}
+
+// Load data and initialize
+fetch('urls.json').then(r => r.json()).then(data => {
+  DATA = data;
+
+  const total = DATA.reduce((s, g) => s + g.items.length, 0);
+  document.getElementById('badge').textContent = total + ' URLs';
+
+  const toc = document.getElementById('toc');
+  DATA.forEach(g => {
+    const a = document.createElement('a');
+    a.href = '#' + g.id;
+    a.textContent = g.section;
+    toc.appendChild(a);
+  });
+
+  document.getElementById('sz').addEventListener('change', render);
+  document.getElementById('q').addEventListener('input', render);
+  render();
+});
+</script>
+</body>
+</html>
